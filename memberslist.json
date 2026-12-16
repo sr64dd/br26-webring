@@ -1,0 +1,32 @@
+{
+	"members" : [
+		{
+			"id" : "001",
+			"name" : "test name",
+			"url" : "sr64dd.github.io",
+			"entryurl" : "sr64dd.github.io/anim.html",
+			"verified" : true
+		},
+		{
+			"id" : "002",
+			"name" : "test name 2",
+			"url" : "2sasdasdad.github.io",
+			"entryurl" : "sasdasdad.github.io",
+			"verified" : true
+		},
+		{
+			"id" : "003",
+			"name" : "test name 2",
+			"url" : "3sasdasdad.github.io",
+			"entryurl" : "sasdasdad.github.io",
+			"verified" : true
+		},
+		{
+			"id" : "004",
+			"name" : "test name 2",
+			"url" : "4sasdasdad.github.io",
+			"entryurl" : "sasdasdad.github.io",
+			"verified" : true
+		}
+	]
+}
