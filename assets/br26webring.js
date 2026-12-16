@@ -5,7 +5,7 @@ var br26validList
 var br26listLoaded = false
 
 // Fetch JSON data
-fetch('https://sr64dd.github.io/test.json').then(response => {
+fetch('https://sr64dd.github.io/br26-webring/memberslist.json').then(response => {
     // Success
     if (response.ok)
         return response.json(); // Returns to then()
