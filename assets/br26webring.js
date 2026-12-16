@@ -26,6 +26,9 @@ fetch('https://sr64dd.github.io/test.json').then(response => {
         br26siteStatus = "pending"
     }
     else {br26siteStatus = "verified"}
+    document.querySelectorAll('[data-br26-status]').forEach(element => {
+        element.textContent = br26siteStatus;
+    });
     br26listLoaded = true
 }).catch(err => {
     alert("(Bryce26) Unable to fetch Bryce26 members list!")
