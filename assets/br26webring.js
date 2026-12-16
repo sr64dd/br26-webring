@@ -60,3 +60,25 @@ function br26ChangeSite(indexChange) {
         window.location.href = br26validList[br26newID].url
     }
 }
+
+document.querySelectorAll('[data-br26]').forEach(button => {
+    button.addEventListener('click', function() {
+        switch (button.dataset.br26) {
+            case "prevFive": 
+                br26ChangeSite(-5);
+                break;
+            case "prevOne": 
+                br26ChangeSite(-1)
+                break;
+            case "random": 
+                br26ChangeSite(0)
+                break;
+            case "nextOne": 
+                br26ChangeSite(1)
+                break;
+            case "nextFive": 
+                br26ChangeSite(5)
+                break;
+        }
+    });
+});
