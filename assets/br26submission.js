@@ -3,6 +3,29 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyE-8Erns4R0
 let registrationToken = localStorage.getItem("registrationToken");
 if (registrationToken) {
     document.getElementById("invertedsticky").innerHTML = "Your registration has been submitted! <i>Update Registration?</i>";
+    const testData = new URLSearchParams({
+    system: "memberbuffer",
+    action: "check",
+    registrationToken: registrationToken
+    });
+
+    fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    body: testData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status = "success") {
+            document.getElementById('name').value = data.fillName
+            document.getElementById('url').value = data.fillUrl
+            document.getElementById('entryurl').value = data.fillEntryUrl
+            document.getElementById('email').value = data.fillEmail
+        }
+        else {
+            console.error(data.message);
+        }
+    })
+    .catch(error => console.error(error));
 }
 
 // Handle Submission Response
