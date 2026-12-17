@@ -94,6 +94,7 @@ document.getElementById('registrationForm').addEventListener('submit', function(
 });
 
 document.getElementById('withdrawBtn').addEventListener('click', function() {
+    const statusText = document.getElementById('formStatus');
     const testData = new URLSearchParams({
     system: "memberbuffer",
     action: "withdraw",
