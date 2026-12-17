@@ -1,7 +1,6 @@
-var br26membersList
 var br26currentSite
 var br26siteStatus
-var br26validList
+var br26membersList
 var br26listLoaded = false
 
 // Fetch JSON data
@@ -15,15 +14,10 @@ fetch('https://sr64dd.github.io/br26-webring/memberslist.json').then(response =>
 }).then(data => {
     console.log(data); // JSON
     br26membersList = data
-    br26validList = br26membersList.members.filter(member => (member.verified))
-    br26currentSite = br26membersList.members.filter(member => (member.url == "sr64dd.github.io"))
+    br26currentSite = br26membersList.members.filter(member => (member.url == (window.location.protocol + "//" + window.location.hostname)))
     if (br26currentSite.length == 0) {
-        alert("(Bryce26) This site is not in the members list json! Make sure to submit just the domain of your site (what is obtained by typing window.location.host in the console)."); 
-        br26siteStatus = "unregistered"
-    }
-    else if (!br26currentSite[0].verified) {
-        alert("(Bryce26) This site is still pending approval. The Webring widget will function on this site but will not redirect people to this site from other sites.")
-        br26siteStatus = "pending"
+        alert("(Bryce26) This site is not in the members list json! This means it is either pending approval, has been rejected, withdrawn, or hasn't been registered."); 
+        br26siteStatus = "unverified"
     }
     else {br26siteStatus = "verified"}
     document.querySelectorAll('[data-br26-status]').forEach(element => {
@@ -39,28 +33,36 @@ fetch('https://sr64dd.github.io/br26-webring/memberslist.json').then(response =>
 // indexChange - goes backwards
 // indexChange 0 goes to random
 function br26ChangeSite(indexChange) {
+    if (!br26listLoaded) {
+        console.log("br26 list still loading...")
+        return;
+    }
+    if (br26membersList.members.length === 0) {
+        console.log("br26 member list is empty (*embarrasing*)");
+        return;
+    }
     if (br26siteStatus == "verified") {
-        let br26thisID = br26validList.findIndex(member => (member.id == br26currentSite[0].id))
+        let br26thisID = br26membersList.members.findIndex(member => (member.id == br26currentSite[0].id))
         let br26newID = br26thisID + indexChange
         if (indexChange == 0) {
-            br26newID = Math.floor(Math.random() * br26validList.length)
+            br26newID = Math.floor(Math.random() * br26membersList.members.length)
         }
-        if (br26newID >= br26validList.length) {br26newID = 0}
-        else if (br26newID < 0) {br26newID = br26validList.length - 1}
-        window.location.href = br26validList[br26newID].entryurl
+        if (br26newID >= br26membersList.members.length) {br26newID = 0}
+        else if (br26newID < 0) {br26newID = br26membersList.members.length - 1}
+        window.location.href = br26membersList.members[br26newID].entryurl
     }
     else {
         let br26newID
         if (indexChange == 0) {
-            br26newID = Math.floor(Math.random() * br26validList.length)
+            br26newID = Math.floor(Math.random() * br26membersList.members.length)
         }
         else if (indexChange > 0) {
             br26newID = 0
         }
         else if (indexChange < 0) {
-            br26newID = br26validList.length - 1
+            br26newID = br26membersList.members.length - 1
         }
-        window.location.href = br26validList[br26newID].entryurl
+        window.location.href = br26membersList.members[br26newID].entryurl
     }
 }
 

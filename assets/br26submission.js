@@ -1,8 +1,8 @@
 // Using Google App Script for guestbook
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyE-8Erns4R0JYYqdaTLDVMR1aZaXVJz0X5yqdg4XmVC0sWooAzTGMB7rwz5zhzRVTJw/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAXuvEQTGHBcCLh3ko1eBQoL8qzQZxIG1aKVEJDNyk50w03ZKeXsYYIT3ecJJ4jAwThw/exec";
 let registrationToken = localStorage.getItem("registrationToken");
 if (registrationToken) {
-    document.getElementById("invertedsticky").innerHTML = "Your registration has been submitted! <i>Update Registration?</i>";
+    document.getElementById("invertedsticky").innerHTML = "Your registration has been submitted! <i>Trying to fetch registration</i>";
     const testData = new URLSearchParams({
     system: "memberbuffer",
     action: "check",
@@ -15,7 +15,7 @@ if (registrationToken) {
     })
     .then(response => response.json())
     .then(data => {
-        if (data.status = "success") {
+        if (data.status === "success") {
             document.getElementById('name').value = data.fillName
             document.getElementById('url').value = data.fillUrl
             document.getElementById('entryurl').value = data.fillEntryUrl
@@ -91,4 +91,32 @@ document.getElementById('registrationForm').addEventListener('submit', function(
         statusText.innerText = "There was an error submitting your registration. Please try again.";
         submitBtn.disabled = false;
     });
+});
+
+document.getElementById('withdrawBtn').addEventListener('click', function() {
+    const testData = new URLSearchParams({
+    system: "memberbuffer",
+    action: "withdraw",
+    registrationToken: registrationToken
+    });
+
+    if (confirm("Are you sure you want to withdraw from the br26 webring?")) {
+        fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        body: testData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === "success") {
+                statusText.innerText = data.message
+                localStorage.removeItem("registrationToken")
+                registrationToken = null;
+            }
+            else {
+                statusText.innerText = data.message
+                console.error(data.message);
+            }
+        })
+        .catch(error => console.error(error));
+    }
 });
