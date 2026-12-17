@@ -1,5 +1,5 @@
 // Using Google App Script for guestbook
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcIv_TQqPeIYcDNo9nsIt3apf_taPcOD7Lf18WYAFRbablnhz5EwqEK7NoeWdAtCDMiQ/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrgG56nxWwQi4TUbCwj1eulZkl0zXwIhghI-eDEpkA1DdU50rrsWkEDPiGFUaFoM8KBA/exec";
 
 // Handle Submission Response
 function handleSubmissionResponse(response) {
