@@ -1,5 +1,9 @@
 // Using Google App Script for guestbook
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrgG56nxWwQi4TUbCwj1eulZkl0zXwIhghI-eDEpkA1DdU50rrsWkEDPiGFUaFoM8KBA/exec";
+let registrationToken = localStorage.getItem("registrationToken");
+if (registrationToken) {
+    document.getElementById("invertedsticky").innerHTML = "Your registration has been submitted! <i>Update Registration?</i>";
+}
 
 // Handle Submission Response
 function handleSubmissionResponse(response) {
@@ -9,7 +13,11 @@ function handleSubmissionResponse(response) {
     if (response.status === "success") {
         statusText.style.color = "green";
         statusText.innerText = response.message;
+        document.getElementById("invertedsticky").innerHTML = "Your registration has been submitted! <i>Update Registration?</i>";
         document.getElementById('registrationForm').reset();
+        if (response.registrationToken) {
+            localStorage.setItem("registrationToken", response.registrationToken);
+        }
     } else {
         statusText.style.color = "red";
         statusText.innerText = response.message;
@@ -32,17 +40,24 @@ document.getElementById('registrationForm').addEventListener('submit', function(
     const url = document.getElementById('url').value;
     const entryurl = document.getElementById('entryurl').value;
     const email = document.getElementById('email').value;
+    const registrationToken = localStorage.getItem("registrationToken");
     
+    const formData = new URLSearchParams({
+        system: "memberbuffer",
+        action: registrationToken ? "replace" : "",
+        name: name,
+        url: url,
+        entryurl: entryurl,
+        email: email
+    });
+
+    if (registrationToken) {
+        formData.append("registrationToken", registrationToken);
+    }
+
     fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
-        body: new URLSearchParams({
-            system: "memberbuffer",
-            name: name,
-            url: url,
-            entryurl: entryurl,
-            email: email,
-            //registrationID: registrationID,
-        })
+        body: formData
     }).then(response => response.json())
     .then(data => handleSubmissionResponse(data))
     .catch(error => {
