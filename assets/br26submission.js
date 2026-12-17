@@ -59,7 +59,10 @@ document.getElementById('registrationForm').addEventListener('submit', function(
         method: "POST",
         body: formData
     }).then(response => response.json())
-    .then(data => handleSubmissionResponse(data))
+    .then(data => {
+        console.log("Apps Script response:", data);
+        handleSubmissionResponse(data);
+    })
     .catch(error => {
         console.error(error);
         statusText.style.color = "red";
