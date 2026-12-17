@@ -1,5 +1,5 @@
 // Using Google App Script for guestbook
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVIkmr4MMj79c40aQxFbZ0lJm6j1-Jl3rr0am0m5wDr1yiYxnjpBwvQjlmvBu4oQ06uQ/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxs3ejTFDMfnqyq_O7YsZqdisl-Es7lW3x5CYTFTbhhcW2Ua2STdrfm5mbeny5g2Ii3cA/exec";
 let registrationToken = localStorage.getItem("registrationToken");
 if (registrationToken) {
     document.getElementById("invertedsticky").innerHTML = "Your registration has been submitted! <i>Update Registration?</i>";
