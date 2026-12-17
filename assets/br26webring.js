@@ -47,7 +47,7 @@ function br26ChangeSite(indexChange) {
         }
         if (br26newID >= br26validList.length) {br26newID = 0}
         else if (br26newID < 0) {br26newID = br26validList.length - 1}
-        window.location.href = br26validList[br26newID].url
+        window.location.href = br26validList[br26newID].entryurl
     }
     else {
         let br26newID
@@ -60,7 +60,7 @@ function br26ChangeSite(indexChange) {
         else if (indexChange < 0) {
             br26newID = br26validList.length - 1
         }
-        window.location.href = br26validList[br26newID].url
+        window.location.href = br26validList[br26newID].entryurl
     }
 }
 
